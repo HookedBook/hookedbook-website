@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Download HookedBook, the freshwater fishing logbook, on Google Play for Android.">
+    <title>Download HookedBook on Google Play</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script>
+      /* Android and desktop go straight to Google Play. iPhone and iPad stay here and see a friendly note. */
+      (function () {
+        var ua = navigator.userAgent || "";
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ||
+          (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+        if (isIOS) {
+          document.documentElement.className += " is-ios";
+        } else {
+          window.location.replace("https://play.google.com/store/apps/details?id=com.hookedbook.app");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+    <header>
+      <p class="site-name"><a href="../index.html"><img class="site-logo" src="../assets/hookedbook-wordmark-dark.svg" width="207" height="30" alt="HookedBook"></a></p>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../app.html">The App</a></li>
+          <li><a href="../privacy.html">Privacy policy</a></li>
+          <li><a href="../terms.html">Terms of use</a></li>
+          <li><a href="../delete-account.html">Delete account</a></li>
+        </ul>
+      </nav>
+    </header>
+      <main class="download-page">
+        <div class="brand-lockup">
+          <img class="brand-icon" src="../assets/app/hookedbook-icon-192.webp" width="192" height="192" alt="">
+          <img class="brand-wordmark" src="../assets/hookedbook-wordmark-dark.svg" width="207" height="30" alt="HookedBook">
+        </div>
+
+        <section class="ios-only" aria-labelledby="ios-title">
+          <h1 id="ios-title">HookedBook isn't on iPhone yet, but it's coming <span class="nowrap">soon! 🎣</span></h1>
+          <p class="tagline">For now it's available on Android.</p>
+          <p class="play-cta"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.hookedbook.app"><img src="../assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a></p>
+          <p><a class="home-link" href="../index.html">Back to the HookedBook home page</a></p>
+        </section>
+
+        <section class="android-only" aria-labelledby="dl-title">
+          <h1 id="dl-title">Taking you to Google Play…</h1>
+          <p>If nothing happens, tap the badge or the link below to open HookedBook on Google Play.</p>
+          <p class="play-cta"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.hookedbook.app"><img src="../assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a></p>
+          <noscript>
+            <p><a href="https://play.google.com/store/apps/details?id=com.hookedbook.app">Open HookedBook on Google Play</a></p>
+          </noscript>
+          <p><a href="../index.html">Back to the HookedBook home page</a></p>
+        </section>
+      </main>
+    <footer>
+      <nav aria-label="Legal">
+        <ul>
+          <li><a href="../privacy.html">Privacy policy</a></li>
+          <li><a href="../terms.html">Terms of use</a></li>
+          <li><a href="../delete-account.html">Delete your account</a></li>
+        </ul>
+      </nav>
+      <p><span class="text-logo">Hooked<span class="mark-book">Book</span></span> is operated by MG Industries Pty Ltd</p>
+      <p>Contact: <a href="mailto:support@hookedbook.co.za">support@hookedbook.co.za</a></p>
+      <p>&copy; 2026 MG Industries Pty Ltd</p>
+    </footer>
+    </div>
+  </body>
+</html>
