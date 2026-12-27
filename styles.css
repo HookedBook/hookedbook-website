@@ -621,3 +621,67 @@ main .rules-note {
 .nowrap {
   white-space: nowrap;
 }
+
+/* Follow us on Facebook (27 Dec 2026) */
+.fb-follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--lime);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fb-follow .fb-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.fb-follow:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.fb-follow:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+footer .footer-social {
+  margin: 0.2rem 0 0.9rem;
+}
+
+footer .fb-follow-footer {
+  min-height: 44px;
+}
+
+.follow-cta {
+  margin: 0.4rem 0 0.75rem;
+}
+
+.fb-follow-button {
+  min-height: 44px;
+  padding: 0.3rem 1.1rem 0.3rem 0.8rem;
+  border: 1px solid rgba(155, 211, 106, 0.45);
+  border-radius: 999px;
+  background: rgba(11, 23, 17, 0.55);
+}
+
+.fb-follow-button:hover {
+  background: rgba(155, 211, 106, 0.14);
+  border-color: var(--lime);
+  color: var(--white);
+}
+
+.fb-follow-button:hover span {
+  text-decoration: none;
+}
+
+.download-band .follow-cta {
+  display: flex;
+  justify-content: center;
+  margin: 0.9rem 0 0;
+}
