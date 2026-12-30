@@ -14,18 +14,94 @@
     <meta name="theme-color" content="#14251A">
     <link rel="stylesheet" href="../styles.css">
     <script>
-      /* Android and desktop go straight to Google Play. iPhone and iPad stay here and see a friendly note. */
-      (function () {
-        var ua = navigator.userAgent || "";
-        var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
-          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ||
-          (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-        if (isIOS) {
-          document.documentElement.className += " is-ios";
-        } else {
-          window.location.replace("https://play.google.com/store/apps/details?id=com.hookedbook.app");
+      /* Owner settings: replace these placeholders with your Supabase project URL and public anon key.
+         Never use a service-role key in this page. */
+      var SUPABASE_URL = "https://ugnsbxxzxmcaqrbrgrwo.supabase.co";
+      var SUPABASE_ANON_KEY = "sb_publishable_vnO3uk7xzo_Vw98p4edJzg_UY09Rvoq";
+
+      function queryValue(name) {
+        var parts = window.location.search.substring(1).split("&");
+        for (var i = 0; i < parts.length; i++) {
+          var pair = parts[i].split("=");
+          try {
+            if (decodeURIComponent(pair[0].replace(/\+/g, " ")) === name) {
+              return decodeURIComponent(pair.slice(1).join("=").replace(/\+/g, " "));
+            }
+          } catch (e) {}
         }
-      })();
+        return "";
+      }
+
+      var storeTag = queryValue("s");
+      storeTag = /^[0-9]{2}[qt]$/i.test(storeTag) ? storeTag.toLowerCase() : "";
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ||
+        (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      var visitPlatform = isIOS ? "ios" : (/Android/i.test(ua) ? "android" : "other");
+
+      function playUrl() {
+        var base = "https://play.google.com/store/apps/details?id=com.hookedbook.app";
+        var ref = queryValue("ref").trim().toUpperCase();
+        var referrer = /^[A-HJ-NP-Z2-9]{6}$/.test(ref) ? "ref=" + ref : "";
+        if (storeTag) {
+          if (referrer) referrer += "&";
+          referrer += "utm_source=store_stand&utm_medium=" +
+            (storeTag.charAt(2) === "q" ? "qr" : "nfc") +
+            "&utm_campaign=store_" + storeTag.substring(0, 2);
+        }
+        return referrer ? base + "&referrer=" + encodeURIComponent(referrer) : base;
+      }
+
+      function recordVisit(done) {
+        if (!storeTag || typeof window.fetch !== "function" ||
+            SUPABASE_URL.indexOf("YOUR_PROJECT") !== -1 ||
+            SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY") {
+          done();
+          return;
+        }
+        var key = "hookedbook_store_visit_" + storeTag;
+        try {
+          if (window.sessionStorage.getItem(key)) { done(); return; }
+          window.sessionStorage.setItem(key, "1");
+        } catch (e) { /* Storage may be disabled. */ }
+        var finished = false;
+        var timer = window.setTimeout(finish, 400);
+        function finish() {
+          if (finished) return;
+          finished = true;
+          window.clearTimeout(timer);
+          done();
+        }
+        try {
+          window.fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/store_visits", {
+            method: "POST",
+            headers: {
+              "apikey": SUPABASE_ANON_KEY,
+              "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+              "Content-Type": "application/json",
+              "Prefer": "return=minimal"
+            },
+            body: JSON.stringify({store_code: storeTag.substring(0, 2), method: storeTag.charAt(2), platform: visitPlatform}),
+            keepalive: true,
+            credentials: "omit"
+          }).then(finish, finish);
+        } catch (e) { finish(); }
+      }
+
+      /* Android and desktop go straight to Google Play. iPhone and iPad stay here. */
+      if (isIOS) {
+        document.documentElement.className += " is-ios";
+        recordVisit(function () {});
+      } else {
+        recordVisit(function () { window.location.replace(playUrl()); });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var url = playUrl();
+        var links = document.querySelectorAll("a.play-link");
+        for (var i = 0; i < links.length; i++) links[i].setAttribute("href", url);
+      });
     </script>
   </head>
   <body>
@@ -51,16 +127,16 @@
         <section class="ios-only" aria-labelledby="ios-title">
           <h1 id="ios-title">HookedBook isn't on iPhone yet, but it's coming <span class="nowrap">soon! 🎣</span></h1>
           <p class="tagline">For now it's available on Android.</p>
-          <p class="play-cta"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.hookedbook.app"><img src="../assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a></p>
+          <p class="play-cta"><a class="play-badge play-link" href="https://play.google.com/store/apps/details?id=com.hookedbook.app"><img src="../assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a></p>
           <p><a class="home-link" href="../index.html">Back to the HookedBook home page</a></p>
         </section>
 
         <section class="android-only" aria-labelledby="dl-title">
           <h1 id="dl-title">Taking you to Google Play…</h1>
           <p>If nothing happens, tap the badge or the link below to open HookedBook on Google Play.</p>
-          <p class="play-cta"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.hookedbook.app"><img src="../assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a></p>
+          <p class="play-cta"><a class="play-badge play-link" href="https://play.google.com/store/apps/details?id=com.hookedbook.app"><img src="../assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a></p>
           <noscript>
-            <p><a href="https://play.google.com/store/apps/details?id=com.hookedbook.app">Open HookedBook on Google Play</a></p>
+            <p><a class="play-link" href="https://play.google.com/store/apps/details?id=com.hookedbook.app">Open HookedBook on Google Play</a></p>
           </noscript>
           <p><a href="../index.html">Back to the HookedBook home page</a></p>
         </section>
